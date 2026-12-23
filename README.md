@@ -6,9 +6,9 @@
 
 ## 適用範圍
 
-會用到這個 skill 的情況有三種：撰寫或修改要交給別人看的中文文件，潤稿、校對、去 AI 腔或統一排版（包括 HTML、PDF、Word），以及英翻中。只要產出物是正式或要發表的中文文字，即使沒有特別提到風格，Claude 也會套用。
+除了撰寫新文件，潤稿、校對、去 AI 腔、統一 HTML、PDF 或 Word 的排版，以及英翻中也會用到這個 skill。只要產出物是正式或要發表的中文文字，即使沒有特別提到風格，Claude 也會套用。
 
-平常用中文回覆對話、程式碼與程式註解、commit 訊息、中翻英，以及要保留簡體的內容，都不會套用，這個 skill 也不判斷文字是不是 AI 寫的，不保證能通過 AI 偵測。
+平常用中文回覆對話、程式碼與程式註解、commit 訊息、中翻英，以及要保留簡體的內容，都不會套用。這個 skill 也不用來判斷文字是不是 AI 寫的，不保證能通過 AI 偵測。
 
 ## 安裝
 
@@ -32,7 +32,7 @@ git clone https://github.com/zodius-chtsec/zh-tw-editor.git ~/.claude/skills/zh-
 | `scripts/check_zh.py` | 檢查腳本 |
 | `scripts/tests/` | 檢查腳本的回歸測試 |
 
-`references/` 裡的檔案平常只在需要時才讀，但 `ai-phrases.md` 與 `terms.md` 也會被檢查腳本讀取。
+Claude 只在需要時才讀 `references/` 裡的檔案，其中 `ai-phrases.md` 與 `terms.md` 也是檢查腳本的詞庫。
 
 ## 檢查腳本
 
@@ -44,7 +44,7 @@ python3 scripts/check_zh.py 文件.md --fix-spacing       # 自動補中英空�
 python3 scripts/check_zh.py 文件.md --min 2.5 --max 4.5 # 調整每句逗號數的建議範圍
 ```
 
-每句逗號數的建議範圍預設是 2.8 到 4，口語或條列較多的文件可以放寬。`--fix-spacing` 會先備份原檔，已經有 `.bak` 時改存成 `.1.bak`、`.2.bak`，不會蓋掉舊的備份。
+每句逗號數的建議範圍預設是 2.8 到 4，說明文件或條列較多的文件句號本來就多，可以放寬。`--fix-spacing` 會先把原檔備份成 `文件.md.bak`，這個檔名已經存在時依序改用 `文件.md.1.bak`、`文件.md.2.bak`，不會蓋掉舊的備份。
 
 報告分成句子節奏、AI 腔、標點與台灣用語四類，每則提醒附行號與所屬章節。檢查結果是提醒，不是硬性規定，判斷方式見 `SKILL.md` 的「檢查方式」一節。
 
